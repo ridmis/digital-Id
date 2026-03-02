@@ -1,0 +1,1543 @@
+<!DOCTYPE html>
+<html lang="en" style="scroll-behavior: smooth;">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Blockchain Based Unified Digital Identity System with Biometric Security - Sri Lanka Case Study. BICT Honours Research 2025, G28, University of Sri Jayewardenepura.">
+    <title>SL Digital ID - Blockchain Identity Research</title>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=Outfit:wght@300;400;600;700&family=Source+Sans+3:wght@300;400;600&display=swap" rel="stylesheet">
+    
+    <!-- Material Symbols -->
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet">
+
+    <style>
+        :root {
+            --navy:       #1B3A6B;
+            --blue:       #2563EB;
+            --teal:       #0D9488;
+            --gold:       #D97706;
+            --white:      #FFFFFF;
+            --off-white:  #F8FAFC;
+            --light-grey: #E2E8F0;
+            --mid-grey:   #64748B;
+            --dark-grey:  #1E293B;
+            --teal-light: #CCFBF1;
+            --gold-light: #FEF3C7;
+            --navy-dark:  #0F2347;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            background-color: var(--off-white);
+            color: var(--mid-grey);
+            font-family: 'Source Sans 3', sans-serif;
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        h1, h2, h3, h4 {
+            font-family: 'Outfit', sans-serif;
+            color: var(--dark-grey);
+        }
+
+        h1 {
+            font-family: 'Playfair Display', serif;
+            font-weight: 900;
+            color: var(--white);
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+
+        section {
+            padding: 100px 0;
+        }
+
+        /* Navigation */
+        nav {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            z-index: 1000;
+            transition: all 0.3s ease;
+            padding: 24px 0;
+        }
+
+        nav.scrolled {
+            background: var(--white);
+            padding: 16px 0;
+            box-shadow: 0 2px 20px rgba(27,58,107,0.08);
+            border-bottom: 1px solid var(--light-grey);
+        }
+
+        .nav-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            text-decoration: none;
+            color: var(--white);
+            font-weight: 700;
+            font-size: 20px;
+            font-family: 'Outfit', sans-serif;
+        }
+
+        nav.scrolled .logo {
+            color: var(--navy);
+        }
+
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 32px;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: rgba(255,255,255,0.8);
+            font-size: 14px;
+            font-weight: 500;
+            font-family: 'Outfit', sans-serif;
+            transition: color 0.2s;
+        }
+
+        nav.scrolled .nav-links a {
+            color: var(--navy);
+        }
+
+        .nav-links a:hover {
+            color: var(--white);
+        }
+
+        nav.scrolled .nav-links a:hover {
+            color: var(--teal);
+        }
+
+        .btn-access {
+            background: var(--navy);
+            color: var(--white) !important;
+            padding: 8px 18px;
+            border-radius: 6px;
+            font-weight: 600;
+        }
+
+        /* Hero */
+        .hero {
+            min-height: 100vh;
+            background-color: var(--navy);
+            display: flex;
+            align-items: center;
+            position: relative;
+            overflow: hidden;
+            padding: 100px 0;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background-image: radial-gradient(rgba(255,255,255,0.04) 1px, transparent 1px);
+            background-size: 32px 32px;
+        }
+
+        .hero-grid {
+            display: grid;
+            grid-template-columns: 1.5fr 1fr;
+            gap: 60px;
+            align-items: center;
+            position: relative;
+            z-index: 1;
+        }
+
+        .hero-label {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-family: 'Outfit', sans-serif;
+            font-size: 13px;
+            letter-spacing: 0.12em;
+            color: rgba(255,255,255,0.6);
+            text-transform: uppercase;
+            margin-bottom: 24px;
+        }
+
+        .hero-label::before {
+            content: '';
+            width: 20px;
+            height: 2px;
+            background: var(--teal);
+        }
+
+        .hero h1 {
+            font-size: 52px;
+            line-height: 1.15;
+            margin-bottom: 16px;
+        }
+
+        .hero-sub {
+            font-family: 'Outfit', sans-serif;
+            font-weight: 300;
+            font-size: 22px;
+            color: rgba(255,255,255,0.75);
+            margin-bottom: 16px;
+        }
+
+        .hero-desc {
+            font-size: 16px;
+            color: rgba(255,255,255,0.65);
+            max-width: 480px;
+            line-height: 1.7;
+            margin-bottom: 40px;
+        }
+
+        .hero-ctas {
+            display: flex;
+            gap: 24px;
+            margin-bottom: 40px;
+        }
+
+        .btn {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            padding: 14px 28px;
+            border-radius: 8px;
+            font-family: 'Outfit', sans-serif;
+            font-weight: 600;
+            text-decoration: none;
+            transition: all 0.2s;
+            cursor: pointer;
+            border: none;
+        }
+
+        .btn-primary {
+            background: var(--teal);
+            color: var(--white);
+        }
+
+        .btn-primary:hover {
+            background: #0F766E;
+        }
+
+        .btn-secondary {
+            background: transparent;
+            border: 1.5px solid var(--white);
+            color: var(--white);
+        }
+
+        .btn-secondary:hover {
+            background: rgba(255,255,255,0.1);
+        }
+
+        .hero-chips {
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        .chip {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            background: rgba(255,255,255,0.08);
+            border: 1px solid rgba(255,255,255,0.15);
+            border-radius: 20px;
+            padding: 6px 14px;
+            font-size: 13px;
+            font-family: 'Outfit', sans-serif;
+            color: rgba(255,255,255,0.8);
+        }
+
+        .hero-image-container {
+            position: relative;
+        }
+
+        .hero-image {
+            width: 100%;
+            aspect-ratio: 4/5;
+            object-fit: cover;
+            border-radius: 16px;
+            border: 2px solid rgba(255,255,255,0.12);
+            box-shadow: 0 32px 64px rgba(0,0,0,0.3);
+        }
+
+        .hero-image-accent {
+            position: absolute;
+            left: 0;
+            top: 20%;
+            height: 60%;
+            width: 4px;
+            background: var(--teal);
+        }
+
+        .badge {
+            position: absolute;
+            background: var(--white);
+            padding: 10px 16px;
+            border-radius: 8px;
+            box-shadow: 0 4px 16px rgba(0,0,0,0.15);
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .badge-1 { bottom: -10px; left: -20px; }
+        .badge-2 { bottom: -40px; right: -20px; }
+
+        .badge p:first-child {
+            font-family: 'Outfit', sans-serif;
+            font-weight: 700;
+            font-size: 14px;
+            color: var(--navy);
+        }
+
+        .badge p:last-child {
+            font-size: 12px;
+            color: var(--mid-grey);
+        }
+
+        .scroll-indicator {
+            position: absolute;
+            bottom: 30px;
+            left: 50%;
+            transform: translateX(-50%);
+            color: var(--white);
+            animation: bounce 1.5s infinite ease-in-out;
+            cursor: pointer;
+        }
+
+        @keyframes bounce {
+            0%, 100% { transform: translate(-50%, 0); }
+            50% { transform: translate(-50%, -8px); }
+        }
+
+        /* Problem Banner */
+        .problem-banner {
+            background: var(--white);
+            border-top: 1px solid var(--light-grey);
+            border-bottom: 1px solid var(--light-grey);
+            padding: 40px 0;
+        }
+
+        .problem-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr 1fr;
+            gap: 40px;
+        }
+
+        .problem-item {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            position: relative;
+        }
+
+        .problem-item:not(:last-child)::after {
+            content: '';
+            position: absolute;
+            right: -20px;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 1px;
+            height: 48px;
+            background: var(--light-grey);
+        }
+
+        .problem-item h3 {
+            font-size: 15px;
+            font-weight: 700;
+            color: var(--navy);
+            margin-bottom: 2px;
+        }
+
+        .problem-item p {
+            font-size: 13px;
+            color: var(--mid-grey);
+        }
+
+        /* Section Header */
+        .section-header {
+            text-align: center;
+            margin-bottom: 80px;
+        }
+
+        .section-label {
+            color: var(--teal);
+            font-size: 12px;
+            font-weight: 600;
+            letter-spacing: 0.15em;
+            text-transform: uppercase;
+            margin-bottom: 12px;
+            display: block;
+        }
+
+        .section-header h2 {
+            font-size: 40px;
+            font-weight: 700;
+            margin-bottom: 16px;
+        }
+
+        .section-header p {
+            font-size: 18px;
+            max-width: 520px;
+            margin: 0 auto;
+        }
+
+        /* Steps */
+        .how-it-works {
+            background: var(--off-white);
+        }
+
+        .steps-grid {
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            gap: 24px;
+            position: relative;
+            margin-top: 60px;
+        }
+
+        .steps-grid::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 2px;
+            border-top: 2px dashed rgba(13,148,136,0.2);
+            z-index: 0;
+        }
+
+        .step-card {
+            background: var(--white);
+            border: 1px solid var(--light-grey);
+            border-radius: 12px;
+            padding: 28px 24px;
+            text-align: center;
+            position: relative;
+            z-index: 1;
+        }
+
+        .step-num {
+            width: 48px;
+            height: 48px;
+            background: var(--teal);
+            color: var(--white);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            font-size: 20px;
+            margin: -48px auto 20px auto;
+            box-shadow: 0 4px 12px rgba(13,148,136,0.2);
+            transition: box-shadow 0.3s;
+        }
+
+        .step-card:hover .step-num {
+            box-shadow: 0 0 0 6px rgba(13,148,136,0.15);
+        }
+
+        .step-card h3 {
+            font-size: 18px;
+            margin-bottom: 12px;
+            color: var(--navy);
+        }
+
+        .step-card p {
+            font-size: 14px;
+            line-height: 1.65;
+        }
+
+        .steps-note {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            margin-top: 60px;
+            font-size: 14px;
+            font-style: italic;
+        }
+
+        /* Benefits */
+        .benefits {
+            background: var(--navy);
+            color: var(--white);
+        }
+
+        .benefits .section-header h2 { color: var(--white); }
+        .benefits .section-header p { color: rgba(255,255,255,0.65); }
+
+        .benefits-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 32px;
+        }
+
+        .benefit-card {
+            background: rgba(255,255,255,0.05);
+            border: 1px solid rgba(255,255,255,0.1);
+            border-radius: 12px;
+            padding: 32px;
+            transition: all 0.2s ease;
+        }
+
+        .benefit-card:hover {
+            background: rgba(255,255,255,0.09);
+            border-color: rgba(13,148,136,0.5);
+            transform: translateY(-4px);
+        }
+
+        .benefit-card h3 {
+            color: var(--white);
+            font-size: 18px;
+            margin: 16px 0 8px 0;
+        }
+
+        .benefit-card p {
+            font-size: 14px;
+            color: rgba(255,255,255,0.65);
+            line-height: 1.7;
+        }
+
+        .stats-row {
+            margin-top: 80px;
+            padding-top: 60px;
+            border-top: 1px solid rgba(255,255,255,0.1);
+            display: grid;
+            grid-template-columns: 1fr 1fr 1fr;
+            text-align: center;
+        }
+
+        .stat-item {
+            position: relative;
+        }
+
+        .stat-item:not(:last-child)::after {
+            content: '';
+            position: absolute;
+            right: 0;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 1px;
+            height: 60px;
+            background: rgba(255,255,255,0.1);
+        }
+
+        .stat-num {
+            font-family: 'Playfair Display', serif;
+            font-size: 52px;
+            font-weight: 700;
+            color: var(--teal);
+            margin-bottom: 4px;
+        }
+
+        .stat-label {
+            font-size: 14px;
+            color: rgba(255,255,255,0.6);
+        }
+
+        /* Technology */
+        .tech-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+            align-items: start;
+        }
+
+        .arch-diagram {
+            display: flex;
+            flex-direction: column;
+            gap: 24px;
+        }
+
+        .arch-layer {
+            border-radius: 8px;
+            padding: 20px;
+            text-align: center;
+            position: relative;
+        }
+
+        .arch-layer-top {
+            display: grid;
+            grid-template-columns: 1fr 1fr 1fr;
+            gap: 12px;
+        }
+
+        .arch-box {
+            background: var(--white);
+            border: 1px solid var(--teal);
+            padding: 12px;
+            font-size: 13px;
+            font-weight: 700;
+            color: var(--navy);
+            border-radius: 6px;
+        }
+
+        .arch-layer-mid {
+            background: var(--teal-light);
+            border: 1px solid var(--teal);
+        }
+
+        .arch-layer-blockchain {
+            background: var(--navy);
+            color: var(--white);
+        }
+
+        .arch-layer-storage {
+            display: grid;
+            grid-template-columns: 1fr 1fr 1fr;
+            gap: 12px;
+        }
+
+        .arch-box-grey {
+            background: var(--white);
+            border: 1px solid var(--light-grey);
+            color: var(--mid-grey);
+        }
+
+        .arch-connector {
+            width: 2px;
+            height: 24px;
+            background: var(--teal);
+            margin: 0 auto;
+            position: relative;
+        }
+
+        .arch-connector::after {
+            content: '';
+            position: absolute;
+            bottom: -4px;
+            left: -4px;
+            border-left: 5px solid transparent;
+            border-right: 5px solid transparent;
+            border-top: 8px solid var(--teal);
+        }
+
+        .arch-label {
+            position: absolute;
+            left: calc(50% + 12px);
+            top: 50%;
+            transform: translateY(-50%);
+            font-size: 10px;
+            font-weight: 700;
+            color: var(--teal);
+            white-space: nowrap;
+        }
+
+        .tech-tiles {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 16px;
+        }
+
+        .tech-tile {
+            background: var(--white);
+            border: 1px solid var(--light-grey);
+            border-radius: 8px;
+            padding: 16px 20px;
+            display: flex;
+            align-items: center;
+            gap: 16px;
+        }
+
+        .tech-tile h4 { font-size: 14px; margin-bottom: 2px; }
+        .tech-tile p { font-size: 12px; }
+
+        /* About */
+        .about { background: var(--white); }
+
+        .about-grid {
+            display: grid;
+            grid-template-columns: 1.2fr 1fr;
+            gap: 80px;
+            align-items: center;
+        }
+
+        .about-content p {
+            font-size: 16px;
+            margin-bottom: 24px;
+            line-height: 1.8;
+        }
+
+        .novelty-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 16px;
+            margin: 40px 0;
+        }
+
+        .novelty-box {
+            background: var(--gold-light);
+            border-left: 4px solid var(--gold);
+            padding: 20px;
+            border-radius: 0 8px 8px 0;
+        }
+
+        .novelty-box h4 {
+            color: var(--gold);
+            font-size: 14px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            margin-bottom: 8px;
+        }
+
+        .novelty-box p {
+            font-size: 13px;
+            color: #92400E;
+            margin-bottom: 0;
+            line-height: 1.5;
+        }
+
+        .about-images {
+            position: relative;
+            padding-bottom: 40px;
+        }
+
+        .img-main {
+            width: 80%;
+            border-radius: 12px;
+            border: 1px solid var(--light-grey);
+        }
+
+        .img-sub {
+            width: 55%;
+            border-radius: 12px;
+            border: 2px solid var(--white);
+            box-shadow: 0 8px 32px rgba(0,0,0,0.12);
+            position: absolute;
+            bottom: 0;
+            right: 0;
+            z-index: 2;
+        }
+
+        /* Team */
+        .team { background: var(--off-white); }
+
+        .team-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 32px;
+        }
+
+        .team-card {
+            background: var(--white);
+            border: 1px solid var(--light-grey);
+            border-radius: 12px;
+            padding: 28px;
+            text-align: center;
+        }
+
+        .avatar {
+            width: 80px;
+            height: 80px;
+            background: var(--teal-light);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 16px auto;
+            color: var(--teal);
+        }
+
+        .spec-badge {
+            display: inline-block;
+            background: var(--teal-light);
+            color: var(--teal);
+            font-size: 12px;
+            font-weight: 600;
+            padding: 4px 12px;
+            border-radius: 20px;
+            margin-top: 8px;
+        }
+
+        .supervisor-row {
+            margin-top: 48px;
+            display: flex;
+            justify-content: center;
+        }
+
+        .supervisor-card {
+            background: var(--navy);
+            color: var(--white);
+            max-width: 400px;
+            width: 100%;
+        }
+
+        .supervisor-card .avatar { background: var(--white); color: var(--navy); }
+        .supervisor-card h3 { color: var(--white); }
+        .supervisor-card p { color: rgba(255,255,255,0.7); }
+
+        /* Get Access */
+        .get-access { background: var(--navy); color: var(--white); }
+        .get-access .section-header h2 { color: var(--white); }
+        .get-access .section-header p { color: rgba(255,255,255,0.65); }
+
+        .access-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 32px;
+        }
+
+        .access-card {
+            background: var(--white);
+            border-radius: 12px;
+            padding: 36px;
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.2);
+        }
+
+        .access-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 4px;
+        }
+
+        .access-card.web::before { background: var(--teal); }
+        .access-card.android::before { background: var(--gold); }
+        .access-card.desktop::before { background: var(--dark-grey); }
+
+        .access-card h3 { font-size: 22px; color: var(--navy); margin: 16px 0 4px 0; }
+        .access-card .subtitle { font-size: 14px; color: var(--mid-grey); margin-bottom: 24px; }
+
+        .bullets { list-style: none; margin-bottom: 32px; }
+        .bullets li {
+            display: flex;
+            align-items: flex-start;
+            gap: 12px;
+            font-size: 13px;
+            color: var(--mid-grey);
+            margin-bottom: 12px;
+        }
+
+        .btn-full { width: 100%; justify-content: center; }
+        .btn-web { background: var(--teal); color: var(--white); }
+        .btn-android { background: var(--gold); color: var(--white); }
+        .btn-desktop { background: var(--navy); color: var(--white); }
+
+        .disclaimer {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            margin-top: 60px;
+            font-size: 13px;
+            color: rgba(255,255,255,0.5);
+            font-style: italic;
+        }
+
+        /* Footer */
+        footer {
+            background: var(--navy-dark);
+            padding: 80px 0 40px 0;
+            color: rgba(255,255,255,0.5);
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: 1.5fr 1fr 1fr;
+            gap: 60px;
+            margin-bottom: 60px;
+        }
+
+        .footer-logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            color: var(--white);
+            font-size: 20px;
+            font-weight: 700;
+            margin-bottom: 20px;
+        }
+
+        .footer-col h4 {
+            font-size: 14px;
+            font-weight: 600;
+            color: rgba(255,255,255,0.5);
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            margin-bottom: 24px;
+        }
+
+        .footer-links a {
+            display: block;
+            color: rgba(255,255,255,0.65);
+            text-decoration: none;
+            font-size: 14px;
+            margin-bottom: 8px;
+            transition: color 0.2s;
+        }
+
+        .footer-links a:hover { color: var(--white); }
+
+        .footer-info p { font-size: 13px; margin-bottom: 8px; }
+
+        .footer-bottom {
+            padding-top: 32px;
+            border-top: 1px solid rgba(255,255,255,0.08);
+            display: flex;
+            justify-content: space-between;
+            font-size: 12px;
+            color: rgba(255,255,255,0.35);
+        }
+
+        /* Reveal Animation */
+        .reveal {
+            opacity: 0;
+            transform: translateY(24px);
+            transition: all 0.6s ease-out;
+        }
+
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Mobile Menu */
+        .menu-btn { display: none; background: none; border: none; color: var(--white); cursor: pointer; }
+        .mobile-nav { display: none; position: fixed; top: 80px; left: 0; width: 100%; background: var(--white); flex-direction: column; padding: 24px; gap: 16px; box-shadow: 0 10px 30px rgba(0,0,0,0.1); z-index: 999; }
+        .mobile-nav a { color: var(--navy); text-decoration: none; font-weight: 600; font-size: 18px; }
+
+        /* Responsive */
+        @media (max-width: 1024px) {
+            .steps-grid { grid-template-columns: repeat(3, 1fr); }
+            .steps-grid::before { display: none; }
+            .step-card { margin-top: 24px; }
+        }
+
+        @media (max-width: 768px) {
+            section { padding: 60px 0; }
+            .hero-grid { grid-template-columns: 1fr; text-align: center; }
+            .hero h1 { font-size: 36px; }
+            .hero-desc { margin: 0 auto 40px auto; }
+            .hero-ctas { justify-content: center; }
+            .hero-chips { justify-content: center; }
+            .hero-image-container { display: none; }
+            .problem-grid { grid-template-columns: 1fr; }
+            .problem-item::after { display: none; }
+            .steps-grid { grid-template-columns: 1fr; }
+            .benefits-grid { grid-template-columns: 1fr; }
+            .stats-row { grid-template-columns: 1fr; gap: 32px; }
+            .stat-item::after { display: none; }
+            .tech-grid { grid-template-columns: 1fr; }
+            .about-grid { grid-template-columns: 1fr; }
+            .team-grid { grid-template-columns: 1fr; }
+            .access-grid { grid-template-columns: 1fr; }
+            .footer-grid { grid-template-columns: 1fr; text-align: center; }
+            .footer-logo { justify-content: center; }
+            .footer-bottom { flex-direction: column; text-align: center; gap: 12px; }
+            .menu-btn { display: block; }
+            .nav-links { display: none; }
+            nav.scrolled .menu-btn { color: var(--navy); }
+        }
+    </style>
+</head>
+<body>
+
+    <nav id="navbar">
+        <div class="container nav-container">
+            <a href="#" class="logo">
+                <span class="material-symbols-outlined" style="color: var(--teal);">fingerprint</span>
+                SL Digital ID
+            </a>
+            <div class="nav-links">
+                <a href="#home">Home</a>
+                <a href="#how-it-works">How It Works</a>
+                <a href="#benefits">Benefits</a>
+                <a href="#technology">Technology</a>
+                <a href="#about">About</a>
+                <a href="#get-access" class="btn-access">Get Access</a>
+            </div>
+            <button class="menu-btn" id="menu-btn">
+                <span class="material-symbols-outlined">menu</span>
+            </button>
+        </div>
+    </nav>
+
+    <div class="mobile-nav" id="mobile-nav">
+        <a href="#home">Home</a>
+        <a href="#how-it-works">How It Works</a>
+        <a href="#benefits">Benefits</a>
+        <a href="#technology">Technology</a>
+        <a href="#about">About</a>
+        <a href="#get-access" style="background: var(--navy); color: white; padding: 12px; text-align: center; border-radius: 6px;">Get Access</a>
+    </div>
+
+    <main>
+        <!-- Hero Section -->
+        <section class="hero" id="home">
+            <div class="container">
+                <div class="hero-grid">
+                    <div class="reveal">
+                        <div class="hero-label">BICT Honours Research · Group 28 · 2025</div>
+                        <h1>Blockchain Based Unified Digital Identity System</h1>
+                        <p class="hero-sub">With Biometric Security</p>
+                        <p class="hero-desc">A decentralized digital identity framework that replaces Sri Lanka's fragmented ID systems with a single, tamper-proof identity - verified by your own biometric and secured by blockchain.</p>
+                        
+                        <div class="hero-ctas">
+                            <a href="#how-it-works" class="btn btn-primary">
+                                <span class="material-symbols-outlined">explore</span>
+                                Explore the System
+                            </a>
+                            <a href="#" class="btn btn-secondary">
+                                <span class="material-symbols-outlined">description</span>
+                                Read Research Paper
+                            </a>
+                        </div>
+
+                        <div class="hero-chips">
+                            <div class="chip">
+                                <span class="material-symbols-outlined" style="font-size: 18px;">layers</span>
+                                4 Blockchain Orgs
+                            </div>
+                            <div class="chip">
+                                <span class="material-symbols-outlined" style="font-size: 18px;">fingerprint</span>
+                                FIDO2 Biometric
+                            </div>
+                            <div class="chip">
+                                <span class="material-symbols-outlined" style="font-size: 18px;">wifi_off</span>
+                                Offline Capable
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="hero-image-container reveal" style="transition-delay: 200ms;">
+                        <div class="hero-image-accent"></div>
+                        <img src="https://images.unsplash.com/photo-1633265486064-086b219458ec?w=800&q=80" alt="Digital identity verification system" class="hero-image">
+                        
+                        <div class="badge badge-1">
+                            <span class="material-symbols-outlined" style="color: var(--teal); font-size: 24px;">verified</span>
+                            <div>
+                                <p>Blockchain Secured</p>
+                                <p>Tamper-Proof Records</p>
+                            </div>
+                        </div>
+                        <div class="badge badge-2">
+                            <span class="material-symbols-outlined" style="color: var(--teal); font-size: 24px;">offline_bolt</span>
+                            <div>
+                                <p>Offline Verified</p>
+                                <p>No Internet Needed</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="scroll-indicator" onclick="document.getElementById('problem').scrollIntoView()">
+                <span class="material-symbols-outlined" style="font-size: 32px;">keyboard_arrow_down</span>
+            </div>
+        </section>
+
+        <!-- Problem Banner -->
+        <section class="problem-banner" id="problem">
+            <div class="container">
+                <div class="problem-grid">
+                    <div class="problem-item">
+                        <span class="material-symbols-outlined" style="color: var(--gold); font-size: 32px;">perm_identity</span>
+                        <div>
+                            <h3>Fragmented Identity</h3>
+                            <p>Citizens carry 5+ separate ID cards</p>
+                        </div>
+                    </div>
+                    <div class="problem-item">
+                        <span class="material-symbols-outlined" style="color: var(--gold); font-size: 32px;">security</span>
+                        <div>
+                            <h3>Centralized Vulnerabilities</h3>
+                            <p>Single points of failure in current systems</p>
+                        </div>
+                    </div>
+                    <div class="problem-item">
+                        <span class="material-symbols-outlined" style="color: var(--gold); font-size: 32px;">manage_accounts</span>
+                        <div>
+                            <h3>No Citizen Control</h3>
+                            <p>Citizens cannot control who sees their data</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- How It Works -->
+        <section class="how-it-works" id="how-it-works">
+            <div class="container">
+                <div class="section-header reveal">
+                    <span class="section-label">PROCESS</span>
+                    <h2>How the System Works</h2>
+                    <p>From registration to verification - a simple, secure, three-party process</p>
+                </div>
+
+                <div class="steps-grid">
+                    <div class="step-card reveal" style="transition-delay: 0ms;">
+                        <div class="step-num">1</div>
+                        <span class="material-symbols-outlined" style="color: var(--navy); font-size: 36px;">how_to_reg</span>
+                        <h3>Citizen Enrollment</h3>
+                        <p>A citizen registers through the web or mobile app. Personal details are submitted and a government admin reviews and approves.</p>
+                    </div>
+                    <div class="step-card reveal" style="transition-delay: 100ms;">
+                        <div class="step-num">2</div>
+                        <span class="material-symbols-outlined" style="color: var(--navy); font-size: 36px;">fingerprint</span>
+                        <h3>Biometric Registration</h3>
+                        <p>After approval, the citizen registers their device biometric - fingerprint or face - using FIDO2. No raw biometric leaves the device.</p>
+                    </div>
+                    <div class="step-card reveal" style="transition-delay: 200ms;">
+                        <div class="step-num">3</div>
+                        <span class="material-symbols-outlined" style="color: var(--navy); font-size: 36px;">manage_accounts</span>
+                        <h3>Identity on Blockchain</h3>
+                        <p>A unique DID is created. A biometric hash and encrypted template are stored on Hyperledger Fabric - immutable forever.</p>
+                    </div>
+                    <div class="step-card reveal" style="transition-delay: 300ms;">
+                        <div class="step-num">4</div>
+                        <span class="material-symbols-outlined" style="color: var(--navy); font-size: 36px;">approval</span>
+                        <h3>Citizen Grants Consent</h3>
+                        <p>Organizations request access. The citizen reviews and accepts or declines. Field-level control lets them choose exactly what to share.</p>
+                    </div>
+                    <div class="step-card reveal" style="transition-delay: 400ms;">
+                        <div class="step-num">5</div>
+                        <span class="material-symbols-outlined" style="color: var(--navy); font-size: 36px;">verified_user</span>
+                        <h3>Verification & Access</h3>
+                        <p>Organizations retrieve only consented fields. Offline verification works using a signed QR token. Every access is logged on blockchain.</p>
+                    </div>
+                </div>
+
+                <div class="steps-note">
+                    <span class="material-symbols-outlined" style="color: var(--teal); font-size: 18px;">lock</span>
+                    Every step is cryptographically secured. No central authority controls your identity.
+                </div>
+            </div>
+        </section>
+
+        <!-- Benefits -->
+        <section class="benefits" id="benefits">
+            <div class="container">
+                <div class="section-header reveal">
+                    <span class="section-label">WHY THIS SYSTEM</span>
+                    <h2>Built for Trust, Privacy, and Real Life</h2>
+                    <p>Designed around Sri Lanka's real identity challenges - with features that make it practical for everyday citizens and institutions</p>
+                </div>
+
+                <div class="benefits-grid">
+                    <div class="benefit-card reveal" style="transition-delay: 0ms;">
+                        <span class="material-symbols-outlined" style="color: var(--teal); font-size: 40px;">no_sim</span>
+                        <h3>No Physical Card Required</h3>
+                        <p>Your identity exists digitally on the blockchain. No ID card to lose, forget, or have stolen. Verify who you are with only your biometric.</p>
+                    </div>
+                    <div class="benefit-card reveal" style="transition-delay: 100ms;">
+                        <span class="material-symbols-outlined" style="color: var(--teal); font-size: 40px;">tune</span>
+                        <h3>You Control Your Data</h3>
+                        <p>Accept or decline every organization's access request. Choose exactly which fields they can see. Revoke access at any time - instantly recorded on-chain.</p>
+                    </div>
+                    <div class="benefit-card reveal" style="transition-delay: 200ms;">
+                        <span class="material-symbols-outlined" style="color: var(--teal); font-size: 40px;">wifi_off</span>
+                        <h3>Works Without Internet</h3>
+                        <p>Generate a signed offline token and verify your identity anywhere - no signal, no WiFi, no problem. Syncs automatically when connectivity returns.</p>
+                    </div>
+                    <div class="benefit-card reveal" style="transition-delay: 300ms;">
+                        <span class="material-symbols-outlined" style="color: var(--teal); font-size: 40px;">hub</span>
+                        <h3>One Identity, All Services</h3>
+                        <p>Government, healthcare, banking, education - one unified digital ID works across every sector. No more re-registering the same information repeatedly.</p>
+                    </div>
+                    <div class="benefit-card reveal" style="transition-delay: 400ms;">
+                        <span class="material-symbols-outlined" style="color: var(--teal); font-size: 40px;">enhanced_encryption</span>
+                        <h3>Blockchain Immutability</h3>
+                        <p>Every identity record, consent decision, and access event is written permanently to Hyperledger Fabric. It cannot be altered or manipulated.</p>
+                    </div>
+                    <div class="benefit-card reveal" style="transition-delay: 500ms;">
+                        <span class="material-symbols-outlined" style="color: var(--teal); font-size: 40px;">policy</span>
+                        <h3>Two-Tier Privacy Protection</h3>
+                        <p>System admins set a ceiling on what each organization can ever request. Citizens then control their personal consent within that ceiling.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Technology -->
+        <section class="technology" id="technology">
+            <div class="container">
+                <div class="section-header reveal">
+                    <span class="section-label">TECH STACK</span>
+                    <h2>Built on Proven Technologies</h2>
+                    <p>Industry-standard, open-source components chosen for security, scalability, and real-world deployment readiness</p>
+                </div>
+
+                <div class="tech-grid">
+                    <div class="arch-diagram reveal">
+                        <div class="arch-layer arch-layer-top">
+                            <div class="arch-box">Web App</div>
+                            <div class="arch-box">Mobile App</div>
+                            <div class="arch-box">Desktop App</div>
+                        </div>
+                        <div class="arch-connector"><span class="arch-label">FIDO2 / JWT</span></div>
+                        <div class="arch-layer arch-layer-mid">
+                            <p style="font-weight: 700; color: var(--navy);">API Gateway + Microservices</p>
+                            <p style="font-size: 11px; color: var(--teal);">Node.js · Python Flask · .NET Core</p>
+                        </div>
+                        <div class="arch-connector"><span class="arch-label">Fabric SDK</span></div>
+                        <div class="arch-layer arch-layer-blockchain">
+                            <p style="font-weight: 700; font-size: 18px;">Hyperledger Fabric 2.5</p>
+                            <p style="font-size: 11px; color: rgba(255,255,255,0.6);">4 Chaincode Contracts · 4 Peer Organizations</p>
+                        </div>
+                        <div class="arch-connector"></div>
+                        <div class="arch-layer arch-layer-storage">
+                            <div class="arch-box arch-box-grey">MS SQL</div>
+                            <div class="arch-box arch-box-grey">MongoDB</div>
+                            <div class="arch-box arch-box-grey">IPFS</div>
+                        </div>
+                    </div>
+
+                    <div class="tech-tiles reveal" style="transition-delay: 200ms;">
+                        <div class="tech-tile">
+                            <span class="material-symbols-outlined" style="color: var(--navy);">link</span>
+                            <div><h4>Hyperledger Fabric</h4><p>Blockchain Platform</p></div>
+                        </div>
+                        <div class="tech-tile">
+                            <span class="material-symbols-outlined" style="color: var(--navy);">fingerprint</span>
+                            <div><h4>FIDO2 / WebAuthn</h4><p>Biometric Auth</p></div>
+                        </div>
+                        <div class="tech-tile">
+                            <span class="material-symbols-outlined" style="color: var(--navy);">code</span>
+                            <div><h4>React.js</h4><p>Web Frontend</p></div>
+                        </div>
+                        <div class="tech-tile">
+                            <span class="material-symbols-outlined" style="color: var(--navy);">phone_android</span>
+                            <div><h4>Flutter</h4><p>Mobile App</p></div>
+                        </div>
+                        <div class="tech-tile">
+                            <span class="material-symbols-outlined" style="color: var(--navy);">desktop_windows</span>
+                            <div><h4>C# .NET WPF</h4><p>Desktop App</p></div>
+                        </div>
+                        <div class="tech-tile">
+                            <span class="material-symbols-outlined" style="color: var(--navy);">storage</span>
+                            <div><h4>MS SQL + MongoDB</h4><p>Database Layer</p></div>
+                        </div>
+                        <div class="tech-tile">
+                            <span class="material-symbols-outlined" style="color: var(--navy);">folder_open</span>
+                            <div><h4>IPFS</h4><p>Distributed Storage</p></div>
+                        </div>
+                        <div class="tech-tile">
+                            <span class="material-symbols-outlined" style="color: var(--navy);">qr_code_2</span>
+                            <div><h4>ECDSA-P256 + QR</h4><p>Offline Tokens</p></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- About -->
+        <section class="about" id="about">
+            <div class="container">
+                <div class="about-grid">
+                    <div class="about-content reveal">
+                        <span class="section-label">ABOUT THE RESEARCH</span>
+                        <h2 style="margin-bottom: 32px;">Solving a Real National Problem</h2>
+                        <p>Sri Lanka's citizens currently manage multiple disconnected identification systems - a National Identity Card for general purposes, a separate health ID, a bank KYC process, university cards, and more. Each institution independently collects and stores the same personal data, creating redundancy, inconsistency, and significant security risk.</p>
+                        <p>This research proposes a blockchain-based unified digital identity framework that issues every citizen a single, cryptographically secured digital identity - stored permanently on a Hyperledger Fabric blockchain and verified through device-native FIDO2 biometric authentication without any specialized hardware.</p>
+                        <p>Two novel contributions set this research apart: a smart contract consent registry that enforces field-level data sharing at the blockchain layer, and a signed offline verification token that enables identity checks with zero internet connectivity - both first-of-kind in the context of Sri Lanka's national identity infrastructure.</p>
+
+                        <div class="novelty-grid">
+                            <div class="novelty-box">
+                                <h4><span class="material-symbols-outlined">star</span>Novelty 1 - SO4</h4>
+                                <p>Smart Contract Consent Registry - field-level permissions enforced at blockchain layer</p>
+                            </div>
+                            <div class="novelty-box">
+                                <h4><span class="material-symbols-outlined">offline_bolt</span>Novelty 2 - SO5</h4>
+                                <p>Offline Proof Token - ECDSA-signed QR for zero-internet identity verification</p>
+                            </div>
+                        </div>
+
+                        <div style="margin-top: 48px; padding-top: 32px; border-top: 1px solid var(--light-grey);">
+                        </div>
+                    </div>
+
+                    <div class="about-images reveal" style="transition-delay: 200ms;">
+                        <img src="https://images.unsplash.com/photo-1550751827-4bd374c3f58b?w=800&q=80" alt="Biometric fingerprint authentication" class="img-main">
+                        <img src="https://images.unsplash.com/photo-1639762681485-074b7f938ba0?w=800&q=80" alt="Blockchain distributed ledger technology" class="img-sub">
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Team -->
+        <section class="team">
+            <div class="container">
+                <div class="section-header reveal">
+                    <span class="section-label">THE TEAM</span>
+                    <h2>Research Group 28</h2>
+                </div>
+
+                <div class="team-grid">
+                    <div class="team-card reveal" style="transition-delay: 0ms;">
+                        <div class="avatar"><span class="material-symbols-outlined" style="font-size: 40px;">person</span></div>
+                        <h3>Rathnayaka R.M.S.</h3>
+                        <p style="font-size: 13px; margin-bottom: 16px;">ICT/21/908</p>
+                        <span class="spec-badge">Software Technology</span>
+                    </div>
+                    <div class="team-card reveal" style="transition-delay: 100ms;">
+                        <div class="avatar"><span class="material-symbols-outlined" style="font-size: 40px;">person</span></div>
+                        <h3>Sathsarani T.R.</h3>
+                        <p style="font-size: 13px; margin-bottom: 16px;">ICT/21/917</p>
+                        <span class="spec-badge">Software Technology</span>
+                    </div>
+                    <div class="team-card reveal" style="transition-delay: 200ms;">
+                        <div class="avatar"><span class="material-symbols-outlined" style="font-size: 40px;">person</span></div>
+                        <h3>Sandamini K.K.I.</h3>
+                        <p style="font-size: 13px; margin-bottom: 16px;">ICT/21/913</p>
+                        <span class="spec-badge">Multimedia Technology</span>
+                    </div>
+                </div>
+
+                <div class="supervisor-row reveal" style="transition-delay: 400ms;">
+                    <div class="team-card supervisor-card">
+                        <div class="avatar"><span class="material-symbols-outlined" style="font-size: 32px;">school</span></div>
+                        <h3>Mrs. Sankani Heenkenda</h3>
+                        <p style="font-weight: 600; margin-bottom: 4px;">Main Supervisor</p>
+                        <p style="font-size: 13px; opacity: 0.7;">Faculty of Technology, USJ</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Get Access -->
+        <section class="get-access" id="get-access">
+            <div class="container">
+                <div class="section-header reveal">
+                    <span class="section-label">ACCESS THE SYSTEM</span>
+                    <h2>Start Using the System</h2>
+                    <p>Three ways to access - choose the platform that works best for your role</p>
+                </div>
+
+                <div class="access-grid">
+                    <div class="access-card web reveal">
+                        <span class="material-symbols-outlined" style="color: var(--teal); font-size: 48px;">language</span>
+                        <h3>Web Application</h3>
+                        <p class="subtitle">For Citizens, Organizations & Administrators</p>
+                        <ul class="bullets">
+                            <li><span class="material-symbols-outlined" style="color: var(--teal); font-size: 16px;">check_circle</span>Full citizen dashboard and consent management</li>
+                            <li><span class="material-symbols-outlined" style="color: var(--teal); font-size: 16px;">check_circle</span>Organization verification and data access</li>
+                            <li><span class="material-symbols-outlined" style="color: var(--teal); font-size: 16px;">check_circle</span>System administrator controls</li>
+                        </ul>
+                        <a href="#" class="btn btn-full btn-web">
+                            <span class="material-symbols-outlined">open_in_new</span>
+                            Open Web App
+                        </a>
+                    </div>
+                    <div class="access-card android reveal" style="transition-delay: 100ms;">
+                        <span class="material-symbols-outlined" style="color: var(--gold); font-size: 48px;">phone_android</span>
+                        <h3>Android App</h3>
+                        <p class="subtitle">For Citizens on Mobile</p>
+                        <ul class="bullets">
+                            <li><span class="material-symbols-outlined" style="color: var(--teal); font-size: 16px;">check_circle</span>Biometric login with device fingerprint</li>
+                            <li><span class="material-symbols-outlined" style="color: var(--teal); font-size: 16px;">check_circle</span>Accept or decline organization requests</li>
+                            <li><span class="material-symbols-outlined" style="color: var(--teal); font-size: 16px;">check_circle</span>Generate offline verification QR token</li>
+                        </ul>
+                        <a href="#" class="btn btn-full btn-android">
+                            <span class="material-symbols-outlined">download</span>
+                            Download APK
+                        </a>
+                    </div>
+                    <div class="access-card desktop reveal" style="transition-delay: 200ms;">
+                        <span class="material-symbols-outlined" style="color: var(--navy); font-size: 48px;">desktop_windows</span>
+                        <h3>Desktop Application</h3>
+                        <p class="subtitle">For Administrators & Government Kiosks</p>
+                        <ul class="bullets">
+                            <li><span class="material-symbols-outlined" style="color: var(--teal); font-size: 16px;">check_circle</span>Windows Hello biometric login</li>
+                            <li><span class="material-symbols-outlined" style="color: var(--teal); font-size: 16px;">check_circle</span>Enrollment approval and identity management</li>
+                            <li><span class="material-symbols-outlined" style="color: var(--teal); font-size: 16px;">check_circle</span>Offline QR token scanner for kiosk use</li>
+                        </ul>
+                        <a href="#" class="btn btn-full btn-desktop">
+                            <span class="material-symbols-outlined">download</span>
+                            Download for Windows
+                        </a>
+                    </div>
+                </div>
+
+                <div class="disclaimer">
+                    <span class="material-symbols-outlined" style="font-size: 18px; opacity: 0.4;">info</span>
+                    This system is currently a research prototype. Access links will be activated upon completion of the academic evaluation period.
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-col">
+                    <div class="footer-logo">
+                        <span class="material-symbols-outlined" style="color: var(--teal); font-size: 32px;">fingerprint</span>
+                        SL Digital ID
+                    </div>
+                    <p style="font-size: 13px; line-height: 1.6; margin-bottom: 12px; max-width: 240px;">Blockchain Based Unified Digital Identity System with Biometric Security - A BICT Honours Research</p>
+                    <p style="font-size: 13px; font-weight: 600; color: rgba(255,255,255,0.4);">University of Sri Jayewardenepura</p>
+                </div>
+                <div class="footer-col footer-links">
+                    <h4>Quick Links</h4>
+                    <a href="#home">Home</a>
+                    <a href="#how-it-works">How It Works</a>
+                    <a href="#benefits">Benefits</a>
+                    <a href="#technology">Technology</a>
+                    <a href="#about">About</a>
+                    <a href="#get-access">Get Access</a>
+                </div>
+                <div class="footer-col footer-info">
+                    <h4>Research Info</h4>
+                    <p>Group: G28</p>
+                    <p>Year: 2025</p>
+                    <p>Degree: BICT Honours</p>
+                    <p>Department: ICT, Faculty of Technology</p>
+                    <p>Supervisor: Mrs. Sankani Heenkenda</p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>© 2025 Group G28 · University of Sri Jayewardenepura. Research Prototype.</p>
+                <p>Built with Hyperledger Fabric · FIDO2 · React · Flutter</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Scroll Reveal Animation
+        const revealElements = document.querySelectorAll('.reveal');
+        const observerOptions = {
+            threshold: 0.1
+        };
+
+        const revealObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('active');
+                }
+            });
+        }, observerOptions);
+
+        revealElements.forEach(el => revealObserver.observe(el));
+
+        // Navbar Scroll Behavior
+        const navbar = document.getElementById('navbar');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 80) {
+                navbar.classList.add('scrolled');
+            } else {
+                navbar.classList.remove('scrolled');
+            }
+        });
+
+        // Mobile Menu Toggle
+        const menuBtn = document.getElementById('menu-btn');
+        const mobileNav = document.getElementById('mobile-nav');
+        menuBtn.addEventListener('click', () => {
+            const isOpen = mobileNav.style.display === 'flex';
+            mobileNav.style.display = isOpen ? 'none' : 'flex';
+            menuBtn.querySelector('.material-symbols-outlined').innerText = isOpen ? 'menu' : 'close';
+        });
+
+        // Close mobile menu on link click
+        mobileNav.querySelectorAll('a').forEach(link => {
+            link.addEventListener('click', () => {
+                mobileNav.style.display = 'none';
+                menuBtn.querySelector('.material-symbols-outlined').innerText = 'menu';
+            });
+        });
+
+        // Counter Animation
+        const stats = document.querySelectorAll('.stat-num');
+        const countObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    const target = parseInt(entry.target.getAttribute('data-count'));
+                    animateCounter(entry.target, target);
+                    countObserver.unobserve(entry.target);
+                }
+            });
+        }, { threshold: 0.5 });
+
+        stats.forEach(stat => countObserver.observe(stat));
+
+        function animateCounter(element, target) {
+            let start = 0;
+            const duration = 1200;
+            const startTime = performance.now();
+
+            function update(currentTime) {
+                const elapsed = currentTime - startTime;
+                const progress = Math.min(elapsed / duration, 1);
+                const current = Math.floor(progress * target);
+                element.innerText = current + (element.innerText.includes('h') ? 'h' : '');
+                
+                if (progress < 1) {
+                    requestAnimationFrame(update);
+                } else {
+                    element.innerText = target + (target === 24 ? 'h' : '');
+                }
+            }
+            requestAnimationFrame(update);
+        }
+
+        // Smooth Scroll for anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const targetId = this.getAttribute('href');
+                if (targetId === '#') return;
+                const targetElement = document.querySelector(targetId);
+                if (targetElement) {
+                    window.scrollTo({
+                        top: targetElement.offsetTop - 80,
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+
+        // Active Nav Link
+        const sections = document.querySelectorAll('section');
+        const navLinks = document.querySelectorAll('.nav-links a');
+
+        window.addEventListener('scroll', () => {
+            let current = '';
+            sections.forEach(section => {
+                const sectionTop = section.offsetTop;
+                const sectionHeight = section.clientHeight;
+                if (pageYOffset >= (sectionTop - 150)) {
+                    current = section.getAttribute('id');
+                }
+            });
+
+            navLinks.forEach(link => {
+                link.classList.remove('active');
+                if (link.getAttribute('href') === '#' + current) {
+                    link.style.color = 'var(--teal)';
+                    link.style.fontWeight = '700';
+                } else {
+                    if (!navbar.classList.contains('scrolled')) {
+                        link.style.color = 'rgba(255,255,255,0.8)';
+                    } else {
+                        link.style.color = 'var(--navy)';
+                    }
+                    link.style.fontWeight = '500';
+                }
+            });
+        });
+    </script>
+</body>
+</html>
